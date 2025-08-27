@@ -4,7 +4,7 @@
 
 Nom | Pseudo Github | US personnelle décrite | US personelle implémentée 
 --- | ------------- | ---------- | -------------- 
-[nom étud 1] | [pseudo] | [Lien US] | [Lien US] 
+Noppe Hugo | NoppeHugo | [Lien US] | [Lien US] 
 
 ## Description du projet
 Colliers Colliers Maison est une boutique en ligne de bijoux (colliers) destinée aux clients recherchant des créations artisanales et personnalisées. L'objectif du projet est de fournir une interface simple pour les clients (parcours catalogue → panier → commande) et un panneau d'administration sécurisé permettant de gérer le catalogue, les stocks et les commandes.
