@@ -17,10 +17,24 @@ Nom | Pseudo Github | US personnelle décrite | US personelle implémentée
 * Frontend : 
 * ... 
 
-## Site du projet
+##Description du projet
+Colliers Colliers Maison est une boutique en ligne de bijoux (colliers) destinée aux clients recherchant des créations artisanales et personnalisées. L'objectif du projet est de fournir une interface simple pour les clients (parcours catalogue → panier → commande) et un panneau d'administration sécurisé permettant de gérer le catalogue, les stocks et les commandes.
 
-[Accès au site du projet]https://collierscolliersmaison.be/
+##Maquettes principales (exemples) :
 
+Page d'accueil / mise en avant produits
+Fiche produit (description, images, variantes)
+Espace admin (CRUD produits, gestion commandes)
+
+##Technologies choisies
+Backend : Node.js + Express, Prisma (ORM) et PostgreSQL (ou Supabase/Postgres)
+Frontend : React (Vite) avec Tailwind CSS
+Authentification : sessions HTTP-only (cookies) pour l'admin
+Déploiement : Docker + docker-compose; reverse-proxy (Caddy/Nginx) pour TLS
+Tests / qualité : Jest / Vitest (frontend), Supertest (API), ESLint / Prettier
+
+##Site du projet
+Accès au site du projet : https://collierscolliersmaison.be
 
 ## Liens vers les outils
 
