@@ -1,6 +1,6 @@
 # Table des matières
 
-1. [Sujet et Groupe](https://github.com/EphecLLN/Dev-Web-2024/wiki/Home)
+1. [Sujet et Groupe](https://github.com/NoppeHugo/CCMShop/wiki)
 
 2. 
    [2.a Analyse des besoins](https://github.com/EphecLLN/Dev-Web-2024/wiki/Analyse-des-besoins)
