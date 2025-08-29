@@ -1,26 +1,30 @@
-# Résumé coaching 6.a
-```diff
-+ Le groupe a pu mettre en ligne l'application développée dans son état actuel.
-+ Le groupe peut expliquer ce qu'il a dû faire pour héberger et déployer, et justifier les choix. 
-
-+ Le groupe présente sur le wiki le choix qui a été posé pour héberger l'application web : fournisseur, configuration matérielle, prix, garantie, plateforme logicielle, …
-+ Le groupe présente sur le wiki la configuration du serveur utilisée et la justifie. 
-+ Les étudiants présentent sur le wiki la manière dont le code est déployé en production : moment, étapes, outils et protocoles utilisés, …  
-+ Le groupe explique dans le wiki l'automatisation (CI/CD) qui aurait été mis en place.
-```
-
 ## 1. Choix du serveur d'hébergement
 
-[Présentation et justification du serveur choisi : configuration matérielle, prix, garanties fournies par le fournisseur, ...]
+Pour ce projet j'ai choisi un VPS Linux OVH (Ubuntu 22.04/24.04) : configuration minimale recommandée pour le MVP — 1 vCPU, 2–4 GB RAM, 20–40 GB SSD. Fournisseurs Le VPS permet d'héberger Docker, la base Postgres et le reverse-proxy (Caddy).
 
-## 2. Choix du serveur d'hébergement
+## 2. Configuration matérielle recommandée
 
-[Présentation et justification du serveur choisi : configuration matérielle, prix, garanties fournies par le fournisseur, ...]
+- CPU : 1–2 vCPU
+- RAM : 2–4 GB
+- Stockage : 20–40 GB SSD
+- Sauvegarde : planifier dump Postgres régulier 
+
+Ces ressources sont suffisantes pour une boutique artisanale à faible trafic.
 
 ## 3. Technique de déploiement
 
-[Schéma + explication de la méthodologie de déploiement du code sur le serveur.  Quand le code est-il déployé/mis à jour?  Quelles sont les étapes?  Les outils utilisés?  Avez-vous mis de l'automatisation en place? ]
+Procédure minimale manuelle :
+1. Se connecter au VPS (SSH).
+2. Cloner ou pull le dépôt : `git pull`.
+3. Placer/mettre à jour `.env` avec `DATABASE_URL`, `SESSION_SECRET`, etc.
+4. Lancer : `docker-compose build && docker-compose up -d` (ou `docker compose` selon l'installation).
+5. Appliquer les migrations Prisma si nécessaire : ex. `docker exec -it <backend> npx prisma migrate deploy`.
+6. Vérifier les services : `docker-compose logs -f backend proxy`.
 
 ## 4. Automatisation (CI/CD)
+
+Option simple : pipeline GitHub Actions qui build les images et exécute les tests, puis déploie via SSH (script qui exécute `git pull && docker-compose pull && docker-compose up -d`).
+
+Remarque : pour l'instant le déploiement  rester manuel ; automatiser via Actions est prévu ensuite pour fiabiliser les mises à jour.
 
 

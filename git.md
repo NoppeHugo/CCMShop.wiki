@@ -1,7 +1,10 @@
-# Résumé coaching 4 
-```diff
-+ Le groupe peut expliquer et justifier son choix de workflow git.
-+ Le groupe peut montrer que tout est en place et que tous les membres du groupes utilisent déjà git pour le projet.
-
-```
 ## 1. Explication et justification du git workflow utilisé
+
+Le projet a été développé principalement en solo. Le workflow est simple et adapté à un travail individuel avec un dépôt centralisé sur GitHub :
+
+- Branche principale : `main` (toujours déployable / stable)
+
+### Logique utilisé
+
+- Ajouter des messages de commit clairs 
+
