@@ -1,5 +1,4 @@
 # Résumé coaching 9
-
 # Securisation — CCMShop
 
 Ce document présente l'analyse des risques, les mesures de sécurité appliquées pendant le projet, les validations réalisées et les recommandations pour la mise en production et la maintenance continue.
@@ -67,9 +66,7 @@ Actions réalisées ou recommandées :
 - `npm audit` sur les dépendances (recommandé à chaque build). — Recommandé.
 - Scan statique de dépendances (Snyk / Dependabot) et mise à jour régulière. — Recommandé.
 - Tests manuels : vérification que la création de produit nécessite authentification admin (tester endpoints `/api/auth/me`, `/api/products`). — Réalisé pendant le développement.
-- Analyse des entêtes HTTP (ex : vérifier HSTS, X-Frame-Options, Content-Security-Policy) : ajouter CSP stricte pour limiter sources de scripts. — Partiellement recommandé, pas entièrement implémenté.
-
-Si un pentest formel doit être fait : prioriser tests d'authentification, contrôle d'accès, XSS, CSRF, et exposition de la DB.
+- Analyse des entêtes HTTP 
 
 
 ## 4. Cadre légal (RGPD et bonnes pratiques)
@@ -90,11 +87,6 @@ Si un pentest formel doit être fait : prioriser tests d'authentification, contr
 - Processus de mise à jour : appliquer patchs de sécurité OS/librairies rapidement avec fenêtres planifiées et notices de rollback.
 
 
-## 6. Diagramme de flux de données
-- Inclure ici un visuel montrant : Utilisateur (navigateur) ⇄ Frontend (Vite / React) ⇄ Reverse proxy TLS (Caddy) ⇄ Backend Node (Prisma) ⇄ PostgreSQL.
-- Pour le wiki : ajouter un fichier image `DFD.png` ou `DFD.svg` dans le dépôt wiki et insérer le lien markdown : `![DFD](DFD.png)`.
-
-
 ## 7. Bilan et limites
 - Ce qui est fait : sessions HttpOnly, stockage de session côté DB, utilisation de Prisma (réduction du risque d'injection), envoi des cookies avec 'credentials'.
 - Limites actuelles : absence d'un CSP strict et d'un scan de dépendances automatisé dans la CI, procédure de backup/restauration documentée mais à automatiser, validation d'entrées à renforcer (Zod/Joi), et tests de pentest formel non exécutés.
@@ -105,14 +97,3 @@ Si un pentest formel doit être fait : prioriser tests d'authentification, contr
 3. Ajouter Content-Security-Policy et vérifier HSTS en production.
 4. Automatiser backups et tests de restauration.
 5. Documenter la procédure d'urgence (révocation de sessions, rotation secrets).
-
-
----
-
-Annexe — Actions concrètes à faire maintenant
-- Vérifier que `frontend/src/services/api.js` et les appels fetch/axios utilisent bien l'option `credentials: 'include'` ou `axios({ withCredentials: true })`.
-- Vérifier que la configuration de cookie dans le serveur définit `Secure` seulement en production et `SameSite='Lax'` ou `Strict` selon besoin.
-- S'assurer que `.env` n'est pas committé et que les secrets sont fournis par le mécanisme CI / secrets manager.
-
-Si tu veux, j'intègre ici un modèle de contrôles automatiques (script npm) pour lancer `npm audit`, exécuter un scanner statique et générer un rapport résumé à mettre dans le wiki.
-
