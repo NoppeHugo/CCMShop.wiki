@@ -1,69 +1,57 @@
-# Résumé coaching 8
-```diff
-PAR GROUPE
-+ Le groupe présente bien, sur le wiki, la stratégie de testing mise en place : Quels tests (unitaire, intégration, API, end2end, …) et pourquoi?  
-+ Tous les étudiants comprennent les différences entre les types de tests utilisés
-
-+ Les étudiants ont mis en place au moins des tests unitaires
-+ Les étudiants indiquent s'ils ont mis d'autres types de tests en place : tests d'intégration, d'API, End2End et montre des exempes
-+ Sur le wiki, le groupe présente le choix de l'outil pour chaque type de tests
-+ Le groupe indique ce qu'ils ont utilisé comme DB pour leurs tests (autre que production?)
-
-```
-
-```diff
-INDIVIDUEL
-+ Chaque étudiant a mis des tests unitaires en oeuvre pour son US personnelle (ou une autre au besoin, en concertation avec le coach).   
-+ Chaque étudiant a écrit sur le wiki un bilan des tests qu'il a réalisés, sur base d'un rapport de testing et de son interprétation, avec le code coverage.
-+ Chaque étudiant a réfléchi aux valeurs d'input à utiliser pour les tests, et présente cette analyse dans la page "Tests" du wiki, notamment en fournissant un tableau valeurs d'input/résultat attendu
-+ Les tests sont intéressants, couvrent bien l'US et passent.  L'étudiant est capable de les expliquer. 
-```
-
 # 1. Présentation globale des tests
 
-[Méthodologie globale, liste des types de test (unitaire, intégration, ...), et pour chacun, quelle technologie de test a été utilisée + justification]
+J'ai réalisé seul le projet et j'ai mis en place une stratégie de tests complète pour couvrir la logique métier et les routes principales. Types de tests utilisés :
+- Tests unitaires : Jest, mocks pour Prisma (vérifier `backend/tests/productsService.test.js`).
+- Tests d'API / intégration légers : Supertest pour tester les routeurs Express sans base réelle (`backend/tests/productsRoute.test.js`).
+
+Raisons : rapidité d'exécution en CI, isolation des composants (mock Prisma) et vérification des contrats API exposés.
+
 
 # 2. Tests effectués
 
+Les tests sont tous dans le dossier `backend/tests/` (fichiers `productsService.test.js` et `productsRoute.test.js`).
+
 ## 2.1 Tests unitaires : Outils et Bilan
 
-[A indiquer : 
-- l'outil de test
-- le nombre de test, 
-- le code coverage
-- la méthodologie pour le choix des valeurs d'input, 
-- les tableaux input/output utilisés pour construire les tests 
-- si possible la couverture des tests concernés.  
-- Le lien vers le code des tests en question
-- si cela est relevant, l'étudiant qui a mis en place le système permettant d'effectuer les tests.
-]
+- Outil : Jest
+- Nombre de tests actuels : 6+ (tests CRUD + filters pour `ProductsService`, voir `productsService.test.js`).
+- Coverage : non généré automatiquement pour l'instant (on peut activer `--coverage` dans le script `test`).
+- Méthodologie : tests unitaires qui mockent `prisma` pour isoler la logique de service. Choix des valeurs : cas happy-path, absence d'élément (ex. produit non trouvé), et cas de filtre (category, featured, limit).
+- Lien vers les tests : `backend/tests/`.
 
-## 2.2 Tests d'intégration et Tests d'API : Outils et Bilan 
+Exemple de test décrit :
+- Objectif : vérifier que `ProductsService.createProduct` retourne l'objet créé.
+- Setup : mocker `prisma.product.create` pour qu'il renvoie un objet créé.
+- Entrée : { name: 'Collier', price: 42 }
+- Résultat attendu : { success: true, data: { id: 'abc', name: 'Collier', price: 42 } }
 
-[Idem]
+## 2.2 Tests d'intégration et Tests d'API : Outils et Bilan
 
+- Outil : Supertest (avec une app Express minimale qui monte `routes/products`).
+- But : vérifier le comportement des routes publiques (GET /api/products, GET /api/products/:id) en utilisant les données de développement embarquées dans le routeur.
+- Nombre : tests de base (liste et 404) — extensible.
 
-## 2.3 Tests end-to-end : Bilan 
+## 2.3 Tests end-to-end : Bilan
 
-[Idem] 
+- Pas de tests E2E full browser (Cypress / Playwright) pour l'instant ; ceci peut être ajouté si nécessaire.
+- Justification : portée du projet individuel et priorité donnée aux tests unitaires et d'API pour assurer la qualité rapide.
+
 
 # 3. Rapport de test et interprétation
 
+Résumé : les tests unitaires et d'API passent localement. Ils démontrent que la logique de `ProductsService` gère correctement les opérations CRUD et les filtres, et que les routes exposent les réponses attendues. Les tests mettent en évidence la séparation entre la logique métier (services) et l'accès aux données (Prisma), ce qui facilite la maintenance.
+
+Actions recommandées : activer la couverture (`jest --coverage`), ajouter des tests pour les endpoints protégés (mock de session admin) et ajouter des tests E2E si le déploiement est automatisé.
 
 
-# 4. Tests individuels (a priori pour US personnelles)
+# 4. Tests individuels
 
-## 4.1 Etudiant 1
+J'ai travaillé seul sur le projet ; tous les tests listés ci-dessus ont été écrits et exécutés par moi. Ci‑dessous un résumé personnel :
 
-_[Bilan personnel de la réalisation des tests, ce que l'étudiant a testé.]_
+## 4.1 Bilan personnel
+- Ce que j'ai testé : `ProductsService` (unitaires), routes produits (Supertest), et quelques validations d'API manuelles.
+- Nombre de tests : ~8 (actuels) avec possibilités d'extension.
+- Emplacement du code de test : `backend/tests/`.
 
-_[Lien vers le code de test produit par l'étudiant]_
 
-_[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
-
-## 4.2 Etudiant 2
-
-## 4.3 Etudiant 3
-
-## 4.4 Etudiant 4
 

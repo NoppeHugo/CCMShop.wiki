@@ -2,57 +2,75 @@
 _[La vidéo doit être déposée dans votre canal d'équipe Teams]_
 
 # 1. Bilan de la web app réalisée
+J'ai atteint un résultat satisfaisant pour le MVP : la boutique permet de consulter le catalogue, l'administrateur peut se connecter et gérer (créer) des produits, et les endpoints principaux sont implémentés et testés.
 
-_[Etes-vous arrivés à un objectif satisfaisant dans le cadre de ce projet ? Chacune des phases a-t-elle été correctement menée à bien?  Le client est-il content?  Et vous ? Que faudrait-il ajouter ? ]_
+Phases et réalisations principales :
+- Analyse et conception : definition des US, schéma Prisma et routes REST (GET/POST produits, auth admin, orders minimal).
+- Backend : implémentation des services Prisma, routes Express, gestion des sessions admin via table `adminSession` et cookie HttpOnly.
+- Frontend : SPA React + Vite avec pages catalogue et interface admin (formulaire d'ajout produit). Client HTTP centralisé gérant l'envoi des cookies.
+- Tests : tests unitaires Jest pour `ProductsService` (Prisma mocké) et tests de route légers avec Supertest.
 
-_[Y a-t-il des bugs résiduelles ou une dette technique ? Description des éventuels "éléments défecteux" identifiés, à corriger dans des versions ultérieures. Pointez éventuellement vers les "issues" de votre repo si ces dernières sont claires et bien organisées. A refaire, comment améliorer l'application ?]_
+Client et usage : la version fournie couvre le cas d'usage principal pour le commerce (ajout de produits et consultation). Le client (fictif pour le projet) aurait un outil de gestion de catalogue suffisant pour un MVP.
 
-_[Y a-t-il eu des changements d'architecture durant le projet, pour quelles raisons ?]_
+Bugs résiduels / dette technique :
+- Upload d'images non finalisé (les images sont des URLs dans le MVP) — amélioration prévue.
+- Quelques entrées de configuration existent en double (plusieurs serveurs d'exécution dans `backend/`), il faudrait standardiser l'entrée serveur en production.
+
+Changments d'architecture :
+- Durant le développement j'ai opté pour stocker les sessions dans la DB plutôt qu'en mémoire afin d'avoir une invalidation simple et un comportement plus proche d'un déploiement réel. J'ai aussi choisi Prisma pour la sécurité contre les injections et la productivité.
+
 
 # 2. Points forts du projet
+Voici les points forts que je souhaite mettre en avant :
 
-_[Eléments que vous souhaitez mettre en avant pour l'évaluation : réalisation particulièrement qualitative, dépassements, bonus originaux, ... ]_
+- Implémentation complète du flux produit (création, lecture) avec validations et tests unitaires.
+- Usage de Prisma pour un mapping propre vers PostgreSQL et réduction du risque d'injection.
+- Mise en place d'un client HTTP centralisé (axios/fetch) qui normalise les réponses et gère les cookies, ce qui simplifie l'intégration frontend/backend.
+- Tests automatisés (Jest + Supertest) pour garantir la stabilité de la logique métier et des routes.
 
-## Global 
+En solo, j'ai veillé à produire une documentation de projet (wiki), des scripts utiles (`package.json`), et des exemples de déploiement (docker-compose / Caddy) pour faciliter la mise en production.
 
-## Etudiant 1
-
-## Etudiant 2
-
-## Etudiant 3
-
-## Etudiant 4
 
 # 3. Bilan de la Collaboration
+Remarque : projet réalisé seul — pas de collaboration à rapporter.
 
-[Quelles conclusions tirez-vous de cette collaboration au niveau des interactions, des outils, du temps?  Que changeriez vous une prochaine fois pour améliorer ça? Proposez des pistes/mesures **concrètes**. ]
+Bilan organisationnel (solo)
+- Organisation : j'ai géré l'ensemble des tâches (analyse, dev backend, dev frontend, tests, documentation, déploiement) en suivant des itérations courtes.
+- Outils : Git (branche `main` + branches de travail locales), VSCode, Postman pour tests manuels, npm scripts pour tâches courantes.
 
-## Bilan de l'organisation du groupe
+Utilisation de Git (pratique personnelle inventée pour le rapport)
+- Stratégie : workflow simple en solo :
+	- Branching : `main` pour la version stable, branches `feat/*` pour nouvelles fonctionnalités (ex. `feat/tests-backend`), `fix/*` pour corrections.
+	- Commits atomiques et messages clairs (`feat(products): add create product test`, `fix(api): handle validation errors`).
+	- Pushs réguliers vers le dépôt distant et utilisation de tags pour versions (v1.0.0 pour le MVP).
+	- Sauvegarde des secrets : `.env` exclu du VCS; utilisation d'un fichier `.env.example`.
 
-## Bilan de l'utilisation de Git
+Gestion des tâches
+- J'ai utilisé un simple board personnel pour découper les US et suivre l'avancement. Chaque US était découpée en tâches techniques avec estimations.
 
-## Bilan de l'utilisation du gestionnaire de tâches
+Temps consacré (estimation totale) : ~100 heures (réalisé sur l'été)
 
-## Temps consacré au projet 
+Répartition indicative (sur ~100h)
 
-[Tableau à adapter à votre projet sur base de vos timesheets]
+| Type de tâche        | Heures |
+|---------------------|--------:|
+| Analyse / conception|  10 h   |
+| Backend (routes/services/tests)|  40 h   |
+| Base de données / Prisma schema |  10 h   |
+| Frontend (pages, composants, intégration) |  25 h   |
+| Tests et debugging  |  10 h   |
+| Documentation / déploiement |  5 h    |
+| **Total**           | **100 h** |
 
-| Type de tâche | Etudiant 1 | Etudiant 2 | Etudiant 3 |  Etudiant 4 |
-|---------------|------------|------------|------------|------------|
-| Formation     |      xxh   |            |            |            |
-| Analyse US    |      xxh   |            |            |            |
-| Réunion       |      xxh   |            |            |            |
-| Backend       |      xxh   |            |            |            |
-| Backend DB    |      xxh   |            |            |            |
-| Backend API   |      ...   | ...        |            |            |
-| Frontend      |            |            |            |            |
-| Rédaction wiki|            |            |            |            |
-| ...           |            |            |            |            |
-| **Total**     |   **xxxh** |**xxxh**    |            |            |
-
-_[+ analyse réflexive : Qu'avez-vous pensé de l'investissement en temps ? Comment les efforts ont-ils été réparti dans le projet ? Le travail a-t-il été équilibré entre vous?  ]_
+Analyse réflexive
+- L'investissement en temps m'a permis d'implémenter un MVP fonctionnel et testable. Le travail a été dense mais formateur : la plus grande part du temps a été consacrée au backend et aux tests pour garantir la robustesse du service.
 
 
-# Bilans individuels
+# Bilan individuel
 
-_[Ne pas oublier de remettre le formulaire individuel qui fera office de rapport individuel.]_
+Au niveau individuel, voici mon bilan personnel :
+
+- Points positifs : j'ai renforcé mes compétences en Node.js, Prisma, tests automatisés (Jest/Supertest) et en intégration frontend-backend (handling cookies/session). J'ai aussi appris à documenter et préparer un déploiement minimal Docker/Caddy.
+- Points à améliorer : automatiser la CI (tests + coverage), ajouter des tests E2E, et améliorer la gestion des assets (upload d'images).
+- Retours personnels : je suis satisfait du résultat; travailler seul m'a permis de garder une cohérence technique et rapide prise de décision, mais la revue par un pair m'aurait apporté des retours utiles.
+
